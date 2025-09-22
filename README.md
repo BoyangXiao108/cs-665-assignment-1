@@ -7,23 +7,45 @@
 | Assignment # |                            |
 
 # Assignment Overview
-Please add a paragraph or two overviewing the objectives of the assignment.
+This project implements a **fully automatic beverage vending machine**.  
+The machine prepares six types of drinks — **Espresso, Americano, Latte Macchiato, Black Tea, Green Tea, and Yellow Tea** — with optional **milk and sugar condiments**.  
+Each condiment can be added in 0–3 units with a total of ≤6 units.  
+Pricing is parameterized: base drinks cost $2.00 (Latte Macchiato $2.50) and each condiment $0.50.
+
+All functions are demonstrated via **JUnit tests**; no GUI is required.  
+The goal of the assignment is to apply clean OO design with **Decorator** and **Simple Factory** patterns while ensuring easy extension, minimal code duplication, and compliance with the Google Java Style Guide.
 
 # GitHub Repository Link:
-https://github.com/{YOUR_USERNAME}/cs-665-assignment-{ASSIGNMENT_NUMBER}
+https://github.com/BoyangXiao108/cs-665-assignment-1
 
 # Implementation Description 
+**Flexibility & Extensibility**  
+- New beverages can be added by subclassing `Coffee` or `Tea` and adding a single `switch` case inside `VendingMachine#createBase`.  
+- New condiments can be added by subclassing `CondimentDecorator` with **no change to existing beverage classes**, fully satisfying the Open/Closed Principle.
 
+**Simplicity & Readability**  
+- The codebase is cleanly layered:
+  - `Beverage` as the abstract base type
+  - `Coffee` and `Tea` as abstract category classes
+  - Concrete beverages (e.g., `Espresso`, `BlackTea`, `LatteMacchiato`)
+  - `CondimentDecorator` with concrete condiments (`Milk`, `Sugar`)
+  - `VendingMachine` controlling input validation and composition.
+- Each class has a single responsibility and is thoroughly commented.
 
-For each assignment, please answer the following:
+**Avoidance of Duplicate Code**  
+- Common fields and methods (`name`, `basePrice`, `cost()`) reside in `Beverage`.
+- The decorator mechanism composes prices dynamically, eliminating repetitive cost logic in each beverage.
 
-- Explain the level of flexibility in your implementation, including how new object types can
-be easily added or removed in the future.
-- Discuss the simplicity and understandability of your implementation, ensuring that it is
-easy for others to read and maintain.
-- Describe how you have avoided duplicated code and why it is important.
-- If applicable, mention any design patterns you have used and explain why they were
-chosen.
+**Design Patterns**  
+- **Decorator**: Models condiments as wrappers to dynamically add cost/behavior.
+- **Simple Factory**: Centralizes base drink creation in `VendingMachine#createBase`.
+  
+**Testing & Validation**  
+- Comprehensive JUnit tests cover:
+  - Normal combinations (e.g., espresso with 2 milk and 1 sugar)
+  - Boundary conditions (milk=3, sugar=3)
+  - Invalid inputs (negative units, exceeding 3 units per condiment, exceeding total of 6)
+- All tests pass under `mvn test` with Java 8 bytecode compatibility ensured via `maven-compiler-plugin`.
 
 
 # Maven Commands
@@ -107,6 +129,36 @@ mvn checkstyle:checkstyle
 The HTML page will be found at the following location:
 `target/site/checkstyle.html`
 
+## Project Structure：
+src/
+  main/java/edu/bu/met/cs665/
+    Beverage.java
+    Coffee.java
+    Tea.java
+    Espresso.java
+    Americano.java
+    LatteMacchiato.java
+    BlackTea.java
+    GreenTea.java
+    YellowTea.java
+    CondimentDecorator.java
+    Milk.java
+    Sugar.java
+    VendingMachine.java
+  test/java/edu/bu/met/cs665/
+    VendingMachineTest.java
+pom.xml
+README.md
+UML-Diagram.pdf
 
+## UML Diagram
 
+See UML-Diagram.pdf for a class diagram highlighting:
 
+Beverage hierarchy (Coffee/Tea subclasses)
+
+CondimentDecorator pattern (Milk, Sugar)
+
+VendingMachine factory logic
+
+This README, together with the source code, JUnit tests, and UML diagram, provides all necessary details to build, run, and evaluate the project.
