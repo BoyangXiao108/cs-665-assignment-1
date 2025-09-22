@@ -1,10 +1,10 @@
 
 | CS-665       | Software Design & Patterns |
 |--------------|----------------------------|
-| Name         | FIRST_NAME LAST_NAME       |
-| Date         | MM/DD/YYYY                 |
-| Course       | Fall / Spring / Summer     |
-| Assignment # |                            |
+| Name         | Boyang Xiao       |
+| Date         | 09/22/2025                 |
+| Course       | Fall     |
+| Assignment # | 1                           |
 
 # Assignment Overview
 This project implements a **fully automatic beverage vending machine**.  
